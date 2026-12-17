@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from app.routes.trains import router as train_router
 
 app = FastAPI(
     title="Railway Project API",
@@ -7,14 +8,12 @@ app = FastAPI(
     version="1.0.0"
 )
 
+app.include_router(train_router)
+
 @app.get("/")
 def home():
-    return {
-        "message": "Railway Project API is running!"
-    }
+    return {"message": "Railway Project API is running!"}
 
 @app.get("/health")
 def health_check():
-    return {
-        "status": "healthy"
-    }
+    return {"status": "healthy"}
